@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Nardine Rasavolatahina</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#1A3557;
+    --navy-light:#243F6A;
+    --gold:#C9A84C;
+    --gold-light:#F5E6C0;
+    --gold-pale:#FDF8EC;
+    --bg:#F7F8FA;
+    --bg-card:#FFFFFF;
+    --text:#2C3E50;
+    --text-muted:#6B7280;
+    --border:#E5E7EB;
+    --border-light:#F3F4F6;
+    --radius:12px;
+    --radius-sm:8px;
+    --shadow:0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:0 4px 16px rgba(0,0,0,0.08);
+  }
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+
+  /* ── HERO ── */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:#fff;padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  .hero-deco{position:absolute;border-radius:50%;background:rgba(201,168,76,0.1)}
+  .hero-deco.d1{width:220px;height:220px;top:-80px;right:-60px}
+  .hero-deco.d2{width:140px;height:140px;bottom:-50px;left:-40px}
+  .hero-deco.d3{width:80px;height:80px;bottom:20px;right:120px;background:rgba(201,168,76,0.07)}
+  .avatar{width:96px;height:96px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;color:var(--navy);margin:0 auto 1.2rem;border:3px solid rgba(255,255,255,0.25);position:relative;z-index:1;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .hero-lastname{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;position:relative;z-index:1}
+  .hero h1{font-size:22px;font-weight:600;margin-bottom:8px;position:relative;z-index:1}
+  .hero-badge{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:600;padding:5px 16px;border-radius:20px;margin-bottom:14px;position:relative;z-index:1}
+  .hero p{font-size:13px;color:rgba(255,255,255,0.72);max-width:500px;margin:0 auto 20px;line-height:1.65;position:relative;z-index:1}
+  .contact-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative;z-index:1;margin-bottom:20px}
+  .chip{font-size:11px;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:4px 13px}
+  .hero-actions{display:flex;gap:10px;justify-content:center;position:relative;z-index:1}
+  .btn-primary{background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity 0.15s}
+  .btn-primary:hover{opacity:0.9}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:9px 20px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s}
+  .btn-outline:hover{background:rgba(255,255,255,0.08)}
+
+  /* ── NAV ── */
+  nav{background:#fff;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;position:sticky;top:0;z-index:100;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;padding:13px 20px;font-size:12px;font-weight:500;color:var(--text-muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all 0.15s;letter-spacing:0.3px}
+  nav button.active,nav button:hover{color:var(--navy);border-bottom-color:var(--gold)}
+
+  /* ── LAYOUT ── */
+  .container{max-width:740px;margin:0 auto;padding:1.5rem 1.2rem}
+  .section{display:none}
+  .section.visible{display:block}
+  .sec-title{font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
+
+  /* ── CARDS ── */
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:10px;box-shadow:var(--shadow);transition:box-shadow 0.15s}
+  .card:hover{box-shadow:var(--shadow-md)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
+  .card-title{font-size:14px;font-weight:600;color:var(--navy);flex:1}
+  .card-date{font-size:10px;color:var(--text-muted);background:var(--border-light);border-radius:20px;padding:3px 10px;white-space:nowrap;flex-shrink:0}
+  .card-sub{font-size:12px;color:var(--text-muted);margin-bottom:7px}
+  .card-desc{font-size:13px;color:var(--text);line-height:1.6}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .tag{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--border-light);color:var(--text-muted);border:1px solid var(--border)}
+  .tag.tech{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+  .tag.pro{background:#E6F1FB;color:#185FA5;border-color:#B5D4F4}
+  .stage-label{display:inline-block;font-size:10px;padding:3px 10px;border-radius:20px;background:#E6F1FB;color:#185FA5;border:1px solid #B5D4F4;margin-bottom:8px;font-weight:500}
+
+  /* ── SKILLS ── */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:1.4rem}
+  .skill-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;box-shadow:var(--shadow)}
+  .skill-label{font-size:10px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+  .skill-items{font-size:12px;color:var(--text);line-height:1.7}
+
+  /* ── ABOUT ── */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem}
+  .about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow)}
+  .about-card h3{font-size:11px;font-weight:600;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+  .about-card p{font-size:12px;color:var(--text-muted);line-height:1.55}
+  .lang-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-light)}
+  .lang-row:last-child{border:none}
+  .lang-name{font-size:13px;font-weight:500;color:var(--navy)}
+  .lang-badge{font-size:11px;color:var(--text-muted);background:var(--border-light);border-radius:20px;padding:2px 10px}
+
+  /* ── CONTACT FORM ── */
+  .form-group{margin-bottom:14px}
+  .form-group label{display:block;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+  .form-group input,.form-group textarea{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color 0.15s;font-family:inherit}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+  .form-group textarea{resize:vertical;min-height:100px}
+  .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.4rem}
+  .cinfo-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow);text-align:center}
+  .cinfo-icon{font-size:20px;margin-bottom:5px}
+  .cinfo-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+  .cinfo-val{font-size:13px;font-weight:500;color:var(--navy);margin-top:2px}
+  .btn-send{background:var(--navy);color:#fff;border:none;padding:10px 24px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;width:100%;transition:background 0.15s}
+  .btn-send:hover{background:var(--navy-light)}
+  .toast{display:none;background:#EAF3DE;color:#3B6D11;border:1px solid #C0DD97;border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;margin-bottom:14px;text-align:center}
+
+  /* ── FOOTER ── */
+  footer{text-align:center;padding:2rem 1rem;font-size:11px;color:var(--text-muted);border-top:1px solid var(--border-light)}
+
+  @media(max-width:480px){
+    .about-grid,.contact-info{grid-template-columns:1fr}
+    .hero h1{font-size:19px}
+    .hero-actions{flex-direction:column;align-items:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <div class="hero-deco d3"></div>
+  <div class="avatar">SN</div>
+  <div class="hero-lastname">Rasavolatahina</div>
+  <h1>Sarobidy Émérentienne Nardine</h1>
+  <div class="hero-badge">Master 1 Informatique — ENI Fianarantsoa</div>
+  <p>Développeuse passionnée par les applications web &amp; mobile. À la recherche d'un stage IT de 6 mois pour mettre mes compétences au service de projets concrets.</p>
+  <div class="contact-chips">
+    <span class="chip">📧 nardinerasa@gmail.com</span>
+    <span class="chip">📞 034 27 129 66</span>
+    <span class="chip">📍 Talatamaty, Antananarivo</span>
+    <span class="chip">🎂 09 mai 2002</span>
+  </div>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary" onclick="showSection('contact',document.querySelectorAll('nav button')[4]);return false">✉ Me contacter</a>
+    <a href="#" class="btn-outline" onclick="window.print();return false">⬇ Télécharger CV</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <button class="active" onclick="showSection('projets',this)">Projets</button>
+  <button onclick="showSection('stages',this)">Stages</button>
+  <button onclick="showSection('skills',this)">Compétences</button>
+  <button onclick="showSection('formation',this)">Formation</button>
+  <button onclick="showSection('contact',this)">Contact</button>
+  <button onclick="showSection('about',this)">À propos</button>
+</nav>
+
+<!-- PROJETS -->
+<div id="projets" class="section visible">
+  <div class="container">
+    <p class="sec-title">Projets académiques — ENI Fianarantsoa</p>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Recherche Opérationnelle — Flot maximal</span><span class="card-date">2024–2025 · 1 mois</span></div>
+      <div class="card-sub">Application de visualisation et résolution du problème de flot maximal dans un graphe orienté.</div>
+      <div class="card-desc">Développement d'une interface interactive permettant la saisie de graphes, l'application de l'algorithme de Ford-Fulkerson et la visualisation du flot maximal obtenu.</div>
+      <div class="tags"><span class="tag tech">React.js</span><span class="tag tech">Tailwind CSS</span><span class="tag">Algorithmes de graphes</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Gestion des matériels (établissement)</span><span class="card-date">2024–2025 · 1 mois</span></div>
+      <div class="card-sub">Application desktop de gestion du parc informatique et matériel.</div>
+      <div class="card-desc">Interface de suivi des équipements, gestion des affectations par utilisateur, historique des maintenances et génération de rapports.</div>
+      <div class="tags"><span class="tag tech">Java Swing</span><span class="tag tech">Express.js</span><span class="tag tech">MySQL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Application mobile — Gestion de magasins</span><span class="card-date">2024–2025 · 1 mois</span></div>
+      <div class="card-sub">Application Android de gestion des stocks et ventes d'un réseau de magasins.</div>
+      <div class="card-desc">Gestion des produits, suivi des stocks en temps réel, enregistrement des ventes et tableau de bord analytique pour les responsables.</div>
+      <div class="tags"><span class="tag tech">Java Android</span><span class="tag tech">PHP</span><span class="tag tech">MySQL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Gestion de salle de classe</span><span class="card-date">2024–2025 · 1 mois</span></div>
+      <div class="card-sub">Application web de gestion des emplois du temps et réservations de salles.</div>
+      <div class="card-desc">Planification des cours, gestion des conflits d'horaires, réservation de salles et suivi des présences avec interface enseignant et administration.</div>
+      <div class="tags"><span class="tag tech">JSP</span><span class="tag tech">Hibernate</span><span class="tag tech">MySQL</span><span class="tag">ORM</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Gestion des inscriptions universitaires</span><span class="card-date">2023–2024 · 1 mois</span></div>
+      <div class="card-sub">Plateforme web de gestion des dossiers d'inscription étudiants.</div>
+      <div class="card-desc">Interface complète pour la soumission des dossiers, validation administrative, suivi des paiements et génération d'attestations d'inscription.</div>
+      <div class="tags"><span class="tag tech">React.js</span><span class="tag tech">Bootstrap</span><span class="tag tech">Express.js</span><span class="tag tech">MySQL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Application de gestion des soutenances</span><span class="card-date">2022–2023 · 1 mois</span></div>
+      <div class="card-sub">Outil de planification et suivi des sessions de soutenance.</div>
+      <div class="card-desc">Planification des créneaux, composition des jurys, suivi des étudiants et enregistrement des notes et appréciations par les membres du jury.</div>
+      <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">Bootstrap</span><span class="tag">PHP</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Résultats CEPE — Application de diffusion</span><span class="card-date">2022–2023 · 1 mois</span></div>
+      <div class="card-sub">Application desktop de saisie et consultation des résultats du CEPE.</div>
+      <div class="card-desc">Saisie des résultats par établissement, recherche nominative des candidats et génération de relevés de notes imprimables.</div>
+      <div class="tags"><span class="tag">Java</span><span class="tag">NetBeans</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Gestion de bibliothèque</span><span class="card-date">2021–2022 · 1 mois</span></div>
+      <div class="card-sub">Application desktop de gestion des prêts et du catalogue.</div>
+      <div class="card-desc">Catalogage des ouvrages, gestion des adhérents, suivi des prêts et retours, relances automatiques et statistiques de consultation.</div>
+      <div class="tags"><span class="tag">C++</span><span class="tag">Qt Creator</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGES -->
+<div id="stages" class="section">
+  <div class="container">
+    <p class="sec-title">Expériences professionnelles</p>
+
+    <div class="card">
+      <span class="stage-label">Stage professionnel · 3 mois</span>
+      <div class="card-head"><span class="card-title">Commune Urbaine de Fianarantsoa</span><span class="card-date">2023–2024</span></div>
+      <div class="card-sub">Développeuse stagiaire — Service des archives</div>
+      <div class="card-desc">Conception et réalisation complète d'une application de gestion des archives communales : analyse des besoins, modélisation de la base de données avec Merise et UML, développement de l'application mobile avec React Native (Expo), développement de l'API REST avec Express.js, tests et livraison avec formation des utilisateurs finaux.</div>
+      <div class="tags"><span class="tag pro">React Native (Expo)</span><span class="tag pro">Express.js</span><span class="tag pro">MySQL</span><span class="tag">Merise</span><span class="tag">UML</span><span class="tag">REST API</span></div>
+    </div>
+
+    <div class="card">
+      <span class="stage-label">Stage professionnel · 3 mois</span>
+      <div class="card-head"><span class="card-title">Commune Urbaine de Fianarantsoa</span><span class="card-date">2022–2023</span></div>
+      <div class="card-sub">Développeuse stagiaire — Service financier</div>
+      <div class="card-desc">Conception et développement d'une application web d'évaluation et de suivi des quittances fiscales. Analyse des processus métier, modélisation avec Merise, développement full-stack PHP/Bootstrap, mise en production sur le serveur local de la commune et formation des agents du service financier.</div>
+      <div class="tags"><span class="tag pro">PHP</span><span class="tag pro">HTML/CSS</span><span class="tag pro">Bootstrap</span><span class="tag">Merise</span><span class="tag">MySQL</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPÉTENCES -->
+<div id="skills" class="section">
+  <div class="container">
+    <p class="sec-title">Langages de programmation</p>
+    <div class="skill-grid">
+      <div class="skill-card"><div class="skill-label">Systèmes</div><div class="skill-items">C · C++ · C#</div></div>
+      <div class="skill-card"><div class="skill-label">Orienté objet</div><div class="skill-items">Java · Python · C#</div></div>
+      <div class="skill-card"><div class="skill-label">Logique</div><div class="skill-items">Prolog</div></div>
+      <div class="skill-card"><div class="skill-label">Script / Web</div><div class="skill-items">PHP · JavaScript</div></div>
+    </div>
+
+    <p class="sec-title">Technologies web &amp; mobile</p>
+    <div class="skill-grid">
+      <div class="skill-card"><div class="skill-label">Frontend</div><div class="skill-items">React.js · HTML · CSS · Tailwind · Bootstrap · jQuery</div></div>
+      <div class="skill-card"><div class="skill-label">Backend</div><div class="skill-items">Express.js · PHP · JSP · Hibernate</div></div>
+      <div class="skill-card"><div class="skill-label">Mobile</div><div class="skill-items">React Native (Expo) · Java Android</div></div>
+      <div class="skill-card"><div class="skill-label">Desktop</div><div class="skill-items">Java Swing · Qt Creator (C++)</div></div>
+    </div>
+
+    <p class="sec-title">Base de données &amp; conception</p>
+    <div class="skill-grid">
+      <div class="skill-card"><div class="skill-label">SGBD</div><div class="skill-items">MySQL · Oracle</div></div>
+      <div class="skill-card"><div class="skill-label">Méthodes</div><div class="skill-items">Merise · UML</div></div>
+      <div class="skill-card"><div class="skill-label">Outils conception</div><div class="skill-items">Power AMC · Visual Paradigm · WIN Design</div></div>
+      <div class="skill-card"><div class="skill-label">IDE</div><div class="skill-items">VSCode · NetBeans · Eclipse</div></div>
+    </div>
+
+    <p class="sec-title">Outils &amp; environnements</p>
+    <div class="skill-grid">
+      <div class="skill-card"><div class="skill-label">Systèmes</div><div class="skill-items">Windows · Linux · Android</div></div>
+      <div class="skill-card"><div class="skill-label">Design</div><div class="skill-items">Figma</div></div>
+      <div class="skill-card"><div class="skill-label">Bureautique</div><div class="skill-items">Word · Excel · PowerPoint</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMATION -->
+<div id="formation" class="section">
+  <div class="container">
+    <p class="sec-title">Parcours académique</p>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Master 1 Professionnel — Informatique</span><span class="card-date">2024–2025</span></div>
+      <div class="card-sub">École Nationale d'Informatique (ENI) de Fianarantsoa</div>
+      <div class="card-desc">Spécialisation en développement logiciel, systèmes d'information et génie logiciel. Projets de recherche opérationnelle, applications métier complexes et travaux en équipe. Formation orientée terrain avec des cas réels.</div>
+      <div class="tags"><span class="tag">En cours</span><span class="tag">Bac+4</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Licence Professionnelle — Informatique</span><span class="card-date">2021–2024</span></div>
+      <div class="card-sub">École Nationale d'Informatique (ENI) de Fianarantsoa · <em>Diplômée</em></div>
+      <div class="card-desc">Formation couvrant les fondamentaux de la programmation, le développement web et mobile, les bases de données, les réseaux et la conception logicielle. Deux stages professionnels de 3 mois en entreprise.</div>
+      <div class="tags"><span class="tag">Diplômée</span><span class="tag">Bac+3</span><span class="tag">2 stages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Baccalauréat — Série D</span><span class="card-date">2020</span></div>
+      <div class="card-sub">Lycée Privé Saint Louis de Gonzague, Mahasoabe · <em>Diplômée</em></div>
+      <div class="card-desc">Série scientifique avec dominante sciences naturelles et mathématiques.</div>
+      <div class="tags"><span class="tag">Diplômée</span><span class="tag">Scientifique</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+  <div class="container">
+    <p class="sec-title">Informations de contact</p>
+    <div class="contact-info">
+      <div class="cinfo-card"><div class="cinfo-icon">📧</div><div class="cinfo-label">Email</div><div class="cinfo-val">nardinerasa@gmail.com</div></div>
+      <div class="cinfo-card"><div class="cinfo-icon">📞</div><div class="cinfo-label">Téléphone</div><div class="cinfo-val">034 27 129 66</div></div>
+      <div class="cinfo-card"><div class="cinfo-icon">📍</div><div class="cinfo-label">Adresse</div><div class="cinfo-val">Talatamaty, Antananarivo</div></div>
+      <div class="cinfo-card"><div class="cinfo-icon">🎓</div><div class="cinfo-label">Disponibilité</div><div class="cinfo-val">Stage 6 mois — Immédiate</div></div>
+    </div>
+
+    <p class="sec-title">Envoyer un message</p>
+    <div id="toast" class="toast">✅ Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.</div>
+    <div class="card">
+      <div class="form-group">
+        <label>Votre nom</label>
+        <input type="text" id="fn" placeholder="Prénom et Nom">
+      </div>
+      <div class="form-group">
+        <label>Votre email</label>
+        <input type="email" id="fe" placeholder="exemple@email.com">
+      </div>
+      <div class="form-group">
+        <label>Objet</label>
+        <input type="text" id="fs" placeholder="Proposition de stage, Opportunité...">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="fm" placeholder="Votre message..."></textarea>
+      </div>
+      <button class="btn-send" onclick="sendMsg()">Envoyer le message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- À PROPOS -->
+<div id="about" class="section">
+  <div class="container">
+    <p class="sec-title">Langues</p>
+    <div class="card" style="margin-bottom:1.4rem">
+      <div class="lang-row"><span class="lang-name">Malgache</span><span class="lang-badge">Langue maternelle</span></div>
+      <div class="lang-row"><span class="lang-name">Français</span><span class="lang-badge">Lecture B · Écriture TB · Oral AB</span></div>
+      <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-badge">Lecture AB · Écriture B · Oral AB</span></div>
+    </div>
+
+    <p class="sec-title">Qualités professionnelles</p>
+    <div class="about-grid">
+      <div class="about-card"><h3>👥 Travail en équipe</h3><p>Habituée aux projets collaboratifs et aux environnements exigeants à l'ENI. À l'aise dans les groupes de travail.</p></div>
+      <div class="about-card"><h3>🎯 Responsabilités</h3><p>Autonome sur ses projets, livrés dans les délais dès la première année. Sens aigu de la rigueur.</p></div>
+      <div class="about-card"><h3>🔍 Curiosité</h3><p>En veille constante sur les nouvelles technologies web et mobile. Aime apprendre et expérimenter.</p></div>
+      <div class="about-card"><h3>🚀 Disponibilité</h3><p>Flexible sur les horaires, disponible pour tout déplacement. Prête à s'investir pleinement.</p></div>
+    </div>
+
+    <p class="sec-title">Vie associative</p>
+    <div class="about-grid">
+      <div class="about-card"><h3>⚜ Scoutisme</h3><p>Leadership, sens du service, organisation et esprit de groupe à travers des activités régulières.</p></div>
+      <div class="about-card"><h3>🎵 Chorale e-kanto</h3><p>Pratique chorale régulière, rigueur et écoute collective au sein d'une troupe active.</p></div>
+    </div>
+
+    <p class="sec-title">Centres d'intérêt</p>
+    <div class="about-grid">
+      <div class="about-card"><h3>⚽ Football</h3><p>Pratique régulière, esprit de compétition sain et persévérance dans l'effort collectif.</p></div>
+      <div class="about-card"><h3>🎮 Gaming & Tech</h3><p>Passionnée par l'univers numérique, le gaming, les films et tout ce qui touche à l'informatique.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong style="color:var(--navy)">Rasavolatahina Sarobidy Émérentienne Nardine</strong><br>
+  Master 1 Informatique — ENI Fianarantsoa · Antananarivo, Madagascar<br>
+  nardinerasa@gmail.com · 034 27 129 66
+</footer>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top: document.querySelector('nav').offsetTop, behavior:'smooth'});
+}
+
+function sendMsg() {
+  var n=document.getElementById('fn').value.trim();
+  var e=document.getElementById('fe').value.trim();
+  var m=document.getElementById('fm').value.trim();
+  if(!n||!e||!m){alert('Veuillez remplir tous les champs obligatoires.');return;}
+  var toast=document.getElementById('toast');
+  toast.style.display='block';
+  document.getElementById('fn').value='';
+  document.getElementById('fe').value='';
+  document.getElementById('fs').value='';
+  document.getElementById('fm').value='';
+  setTimeout(()=>toast.style.display='none', 5000);
+  var mailto='mailto:nardinerasa@gmail.com?subject='+encodeURIComponent(document.getElementById('fs').value||'Message depuis portfolio')+'&body='+encodeURIComponent('De: '+n+'\nEmail: '+e+'\n\n'+m);
+  window.location.href=mailto;
+}
+
+document.querySelectorAll('nav button').forEach((btn,i)=>{
+  const ids=['projets','stages','skills','formation','contact','about'];
+  btn.onclick=function(){showSection(ids[i],this)};
+});
+</script>
+</body>
+</html>
